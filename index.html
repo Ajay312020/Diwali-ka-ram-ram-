@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>शुभ दीपावली!</title>
+    <!-- Font Awesome for WhatsApp Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <style>
+        /* Google Fonts for better Hindi rendering */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@700&family=Poppins:wght@600&display=swap');
+
+        :root {
+            --golden-color: #ffc83d;
+            --glow-color: #ffe082;
+            --dark-bg: #0c0012; /* A dark, festive background */
+        }
+
+        body {
+            font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--dark-bg);
+            color: #f7e7c3;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- Animation Overlay Containers --- */
+        .fireworks-container, .deepak-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .fireworks-container {
+            z-index: 9999;
+        }
+        
+        .deepak-container {
+            z-index: 9998; /* Below fireworks but above content */
+        }
+
+        /* --- 6. Firecracker Animation --- */
+        .firework {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            opacity: 1;
+            animation: firework-burst 1.5s ease-out forwards;
+        }
+
+        @keyframes firework-burst {
+            0% {
+                transform: scale(0.1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(2.5);
+                opacity: 0;
+            }
+        }
+
+        /* --- 7. Deepak (Lamp) Floating Animation --- */
+        .deepak {
+            position: absolute;
+            bottom: -80px; /* Start below the screen */
+            font-size: 2.5em; /* Visible size */
+            color: var(--golden-color);
+            text-shadow: 0 0 10px var(--golden-color), 0 0 20px var(--glow-color);
+            animation: float-upwards linear infinite;
+            opacity: 0.9;
+        }
+
+        @keyframes float-upwards {
+            0% {
+                transform: translateY(0) rotate(-4deg);
+                opacity: 0.9;
+            }
+            50% {
+                transform: rotate(4deg);
+            }
+            100% {
+                transform: translateY(-120vh) rotate(-4deg); /* Ensure it floats completely off the top */
+                opacity: 0;
+            }
+        }
+
+        /* --- 1 & 2. Main Content and Banner --- */
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .top-banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-bottom: 5px solid var(--golden-color);
+            box-shadow: 0 5px 30px rgba(255, 200, 61, 0.5);
+        }
+
+        h1 {
+            font-size: 3.5em;
+            color: var(--golden-color);
+            text-shadow: 0 0 10px var(--golden-color), 0 0 20px var(--glow-color), 0 0 35px var(--golden-color);
+            margin: 30px 0 15px 0;
+            animation: text-glow 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes text-glow {
+            from {
+                text-shadow: 0 0 10px var(--golden-color), 0 0 20px var(--glow-color), 0 0 35px var(--golden-color);
+            }
+            to {
+                text-shadow: 0 0 15px var(--glow-color), 0 0 25px var(--golden-color), 0 0 45px var(--glow-color);
+            }
+        }
+
+        #greetingMessage {
+            font-size: 1.5em;
+            color: #fff;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            text-shadow: 0 0 5px #f7e7c3;
+        }
+
+        /* --- 3. Custom Name Input --- */
+        #nameInput {
+            width: 80%;
+            max-width: 400px;
+            padding: 12px 15px;
+            border: 2px solid var(--golden-color);
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 1.1em;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        #nameInput::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        #nameInput:focus {
+            outline: none;
+            border-color: var(--glow-color);
+            box-shadow: 0 0 20px rgba(255, 235, 59, 0.8);
+        }
+
+        /* --- 4. Share on WhatsApp Button --- */
+        .whatsapp-button {
+            background-color: #25D366;
+            color: white;
+            padding: 12px 25px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .whatsapp-button:hover {
+            background-color: #1DA851;
+            transform: translateY(-2px);
+        }
+
+        .whatsapp-button i {
+            font-size: 1.5em;
+        }
+
+        /* --- 8. Ad Section --- */
+        .ad-section {
+            width: 100%;
+            margin-top: 50px;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-top: 2px dashed var(--golden-color);
+            text-align: center;
+            font-size: 0.9em;
+            color: #aaa;
+            box-sizing: border-box;
+        }
+
+        /* --- 9. Styling (Responsive) --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8em; }
+            #greetingMessage { font-size: 1.3em; }
+            .whatsapp-button { font-size: 1.1em; padding: 10px 20px; }
+            .deepak { font-size: 2em; }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2.2em; margin-top: 20px; }
+            #greetingMessage { font-size: 1.1em; }
+            #nameInput { width: 95%; }
+            .whatsapp-button { font-size: 1em; padding: 10px 18px; width: 95%; box-sizing: border-box; justify-content: center;}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animation Overlays -->
+    <div class="fireworks-container"></div>
+    <div class="deepak-container"></div>
+
+    <div class="top-banner">
+        <img src="laxmi.jpeg" alt="Diwali Banner with Laxmi and Ganesh">
+    </div>
+
+    <div class="content-wrapper">
+        <h1>शुभ दीपावली!</h1>
+        <p id="greetingMessage">AJAY की तरफ से आपको और आपके परिवार को दीवाली की हार्दिक शुभकामनाएँ 🎆✨</p>
+
+        <input type="text" id="nameInput" placeholder="यहाँ अपना नाम लिखें">
+
+        <button id="whatsappShareButton" class="whatsapp-button">
+            <i class="fab fa-whatsapp"></i> Share on WhatsApp
+        </button>
+    </div>
+
+    <div class="ad-section">
+<script async="async" data-cfasync="false" src="//pl27546902.revenuecpmgate.com/805a876bed1e6a9977014fb43aceffec/invoke.js"></script>
+<div id="container-805a876bed1e6a9977014fb43aceffec"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const nameInput = document.getElementById('nameInput');
+            const greetingMessage = document.getElementById('greetingMessage');
+            const whatsappShareButton = document.getElementById('whatsappShareButton');
+            const fireworksContainer = document.querySelector('.fireworks-container');
+            const deepakContainer = document.querySelector('.deepak-container');
+            
+            const defaultSenderName = "AJAY";
+            const baseMessage = "की तरफ से आपको और आपके परिवार को दीवाली की हार्दिक शुभकामनाएँ 🎆✨";
+
+            // Function to update the greeting message dynamically
+            function updateMessage(senderName) {
+                greetingMessage.textContent = `${senderName} ${baseMessage}`;
+            }
+
+            // 5. URL Parameter Recognition
+            function getParameterByName(name, url = window.location.href) {
+                name = name.replace(/[\[\]]/g, '\\$&');
+                const regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)');
+                const results = regex.exec(url);
+                if (!results) return null;
+                if (!results[2]) return '';
+                return decodeURIComponent(results[2].replace(/\+/g, ' '));
+            }
+
+            // 3. Custom Name Input event listener
+            nameInput.addEventListener('input', () => {
+                const currentName = nameInput.value.trim();
+                updateMessage(currentName === "" ? defaultSenderName : currentName);
+            });
+
+            // 4. Share on WhatsApp Button event listener
+            whatsappShareButton.addEventListener('click', () => {
+                let currentName = nameInput.value.trim() || getParameterByName('name') || defaultSenderName;
+                const encodedName = encodeURIComponent(currentName);
+                
+                const pageUrl = window.location.origin + window.location.pathname;
+                const shareLink = `${pageUrl}?name=${encodedName}`;
+
+                const shareMessage = [
+                    `${currentName} की तरफ से आपको और आपके परिवार को दीवाली की हार्दिक शुभकामनाएँ 🎆✨`,
+                    `नीचे दी गई लिंक पर क्लिक करें और अपना उपहार पाएँ:`,
+                    shareLink
+                ].join('\n');
+                
+                const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareMessage)}`;
+                window.open(whatsappUrl, '_blank');
+            });
+
+            // Initial setup on page load
+            const urlName = getParameterByName('name');
+            if (urlName) {
+                nameInput.value = urlName;
+                updateMessage(urlName);
+            } else {
+                updateMessage(defaultSenderName);
+            }
+
+            // 6. Firecracker Animation Logic
+            function createFirework() {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                
+                const x = Math.random() * 100;
+                const y = Math.random() * 80; // Keep them in the upper part
+                firework.style.left = `${x}vw`;
+                firework.style.top = `${y}vh`;
+
+                const colors = ['#ff0', '#f00', '#0ff', '#f0f', '#0f0', '#fff'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                firework.style.boxShadow = `0 0 15px ${randomColor}, 0 0 25px ${randomColor}, 0 0 40px ${randomColor}`;
+
+                fireworksContainer.appendChild(firework);
+                setTimeout(() => firework.remove(), 1500); // Clean up DOM
+            }
+
+            // 7. Deepak Animation Logic
+            function createDeepak() {
+                const deepak = document.createElement('div');
+                deepak.className = 'deepak';
+                deepak.textContent = '🪔'; // Unicode for Diya Lamp
+                
+                deepak.style.left = `${Math.random() * 95}vw`;
+                deepak.style.animationDuration = `${Math.random() * 10 + 10}s`; // Slower, varied speed: 10s to 20s
+                
+                deepakContainer.appendChild(deepak);
+
+                // Clean up the deepak element after it finishes its long animation
+                setTimeout(() => {
+                    deepak.remove();
+                }, 20000); 
+            }
+
+            // Start the continuous animations
+            setInterval(createFirework, 400 + Math.random() * 500); // Frequent fireworks
+            setInterval(createDeepak, 900); // Frequent deepaks for a lively effect
+        });
+    </script>
+</body>
+</html>
